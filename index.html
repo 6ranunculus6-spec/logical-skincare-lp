@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logical Skincare 武本有加｜無料肌質チェック</title>
+<meta name="description" content="「皮膚は臓器」という真実から生まれた素肌美のロジック。LINE登録で、あなたの肌タイプを7つの中から無料判定します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Klee+One&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f5; --paper:#ffffff; --ink:#2c3b39; --sub:#5d6b69;
+  --line:#e7dfd3; --lav:#e3d3ea; --lav-deep:#b86aa8; --mist:#cfe4e8;
+  --gold:#b9977a; --cta:#06c755; --cta-dark:#05a648;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --latin:"Cormorant Garamond",serif;
+  --hand:"Klee One","Hiragino Maru Gothic ProN",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#efece6;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.95;letter-spacing:.04em}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{text-wrap:balance;word-break:auto-phrase}
+p,li{text-align:justify;text-justify:inter-character;line-break:strict}
+.nb{white-space:nowrap}
+.gift li span{display:block;text-align:justify;text-justify:inter-character;line-break:strict}
+.page{max-width:560px;margin:0 auto;background:var(--bg);overflow:hidden;box-shadow:0 0 40px rgba(60,50,40,.08)}
+section{padding:64px 26px}
+.en{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:20px;letter-spacing:.12em;text-align:center;display:block;margin-bottom:6px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(20px,5.9vw,25px);line-height:1.6;text-align:center;letter-spacing:.08em;margin-bottom:34px}
+.mk{background:linear-gradient(transparent 62%,var(--lav) 62%)}
+.num{font-family:var(--serif);font-weight:700;font-size:1.7em;line-height:1;letter-spacing:0;margin:0 .06em}
+
+/* ---------- CTA ---------- */
+.cta{text-align:center;margin-top:36px}
+.cta small{display:block;font-size:13px;color:var(--sub);margin-bottom:10px;letter-spacing:.08em}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin:0 auto;padding:18px 12px;border-radius:999px;background:var(--cta);color:#fff;font-weight:500;font-size:clamp(14.5px,4.1vw,17px);letter-spacing:.03em;white-space:nowrap;text-decoration:none;box-shadow:0 8px 20px rgba(6,199,85,.28);transition:transform .15s,background .15s}
+.btn:hover{background:var(--cta-dark);transform:translateY(-1px)}
+.btn svg{width:26px;height:26px;flex:none}
+.cta .note{font-size:12px;color:var(--sub);margin-top:10px}
+
+/* ---------- HERO ---------- */
+.hero{padding:44px 0 56px;text-align:center;background:linear-gradient(180deg,#fff 0%,var(--bg) 60%,#f1e9f3 100%)}
+.hero .brand,.hero .lead,.final p,.cta .note,.profile .head p{text-align:center}
+.profile .head p{text-align:left}
+.hero .brand{font-family:var(--latin);font-size:15px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,7.4vw,36px);line-height:1.55;letter-spacing:.1em;margin:14px 16px 26px}
+.hero .ph{position:relative;margin:0 26px}
+.hero .ph img{width:100%;border-radius:4px}
+.hero .ph span{position:absolute;left:0;right:0;bottom:6px;font-family:var(--latin);font-size:clamp(34px,10.5vw,54px);color:#fff;letter-spacing:.04em;line-height:1;text-shadow:0 2px 16px rgba(60,60,80,.35)}
+.hero .lead{font-family:var(--serif);font-size:clamp(14.5px,4.3vw,19px);line-height:1.9;margin:30px 26px 0;padding:16px 0;border-top:1px solid #e3cdb9;border-bottom:1px solid #e3cdb9;letter-spacing:.06em}
+.hero .lead em{font-style:normal;font-size:1.3em;font-weight:700;-webkit-text-emphasis:dot;text-emphasis:dot;-webkit-text-emphasis-position:over;text-emphasis-position:over}
+.hero .desc{margin:22px 30px 0;text-align:left;font-size:15.5px}
+.hero .cta{padding:0 26px}
+.fine{font-size:11.5px;line-height:1.7;color:var(--sub);text-align:left;letter-spacing:.02em}
+.hero .fine{margin:10px 30px 0}
+sup{font-size:.6em;vertical-align:top;position:relative;top:-.2em}
+
+/* ---------- CHECK ---------- */
+.check ul{list-style:none}
+.check li{position:relative;padding:15px 0 15px 38px;border-bottom:1px dashed var(--line)}
+.check li::before{content:"";position:absolute;left:4px;top:22px;width:17px;height:9px;border-left:3px solid #e5c04b;border-bottom:3px solid #e5c04b;transform:rotate(-45deg)}
+
+/* ---------- LETTER ---------- */
+.letter{background:#fff;position:relative}
+.letter::before,.letter::after{content:"";display:block;height:1px;background:var(--line);margin:0 0 40px}
+.letter::after{margin:40px 0 0}
+.letter h2{font-family:var(--hand);font-weight:400;font-size:28px}
+.letter .body{font-family:var(--hand);font-size:17px;line-height:2.1;letter-spacing:.05em}
+.letter .body p{margin-bottom:1.9em}
+.letter .body p:last-child{margin-bottom:0}
+.letter .sigh{font-size:20px}
+.letter ul{list-style:none;margin:-1.2em 0 1.9em}
+.letter li{padding-left:1em;text-indent:-1em}
+.letter li::before{content:"・"}
+.letter .strong{font-size:21px}
+
+/* ---------- PROFILE ---------- */
+.profile{padding-top:0;padding-bottom:24px}
+.profile .head{position:relative;margin:0 -26px 36px;background:linear-gradient(120deg,#f6f5f6,#ececee);min-height:250px;display:flex;align-items:center}
+.profile .head img{position:absolute;right:0;bottom:0;height:100%;width:48%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.profile .head div{position:relative;padding:24px 0 24px 26px;width:60%}
+.profile .head .en{text-align:left;font-size:26px;margin:0}
+.profile .head strong{display:block;font-family:var(--serif);font-size:34px;letter-spacing:.14em;line-height:1.4}
+.profile .head p{font-family:var(--serif);font-size:clamp(10.5px,3.3vw,13px);white-space:nowrap;line-height:1.7;margin-top:10px;letter-spacing:.04em}
+.profile .txt p{margin-bottom:26px}
+.profile .last{font-family:var(--serif);font-size:23px;letter-spacing:.12em;margin:0}
+
+/* ---------- TYPES ---------- */
+.types{background:linear-gradient(180deg,var(--bg),#f3f7f7)}
+.types h2{display:inline-block;background:linear-gradient(transparent 20%,var(--mist) 20%,var(--mist) 88%,transparent 88%);padding:0 14px;transform:rotate(-1.2deg)}
+.types .hw{text-align:center}
+.types .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.types .card{background:#f8f5ee;border:1px solid var(--line);border-radius:14px;padding:16px 8px 14px;text-align:center}
+.types .card:first-child{grid-column:1/-1}
+.types .card img{height:104px;border-radius:8px;width:auto;margin:0 auto 6px}
+.types .card small{display:block;font-size:clamp(10px,3.1vw,12.5px);letter-spacing:0;color:var(--sub);line-height:1.5}
+.types .card b{font-family:var(--serif);font-weight:600;font-size:clamp(15.5px,5vw,21px);color:#33586a;letter-spacing:.04em;white-space:nowrap}
+
+/* ---------- GIFT ---------- */
+.gift ol{list-style:none}
+.gift li{padding:22px 0 22px 54px;border-top:1px solid var(--line);position:relative}
+.gift li:last-child{border-bottom:1px solid var(--line)}
+.gift li i{position:absolute;left:4px;top:20px;font-family:var(--latin);font-style:normal;font-size:34px;line-height:1;color:var(--gold)}
+.gift li b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(16.5px,4.6vw,20px);letter-spacing:.04em;line-height:1.6;margin-bottom:4px}
+.gift li span{color:var(--sub);font-size:15px}
+
+/* ---------- HONEST ---------- */
+.honest{background:#f4f1ec}
+.honest .box{background:var(--bg);border:1px solid var(--ink);border-radius:22px;padding:28px 24px}
+.honest h3{font-family:var(--serif);font-weight:600;font-size:clamp(17.5px,5vw,22px);letter-spacing:.08em;margin-bottom:14px}
+.honest ul{list-style:none;margin-bottom:14px}
+.honest li{position:relative;padding:8px 0 8px 40px}
+.honest li::before,.honest li::after{content:"";position:absolute;left:4px;top:22px;width:24px;height:2.5px;background:#e04a4a;transform:rotate(45deg)}
+.honest li::after{transform:rotate(-45deg)}
+.honest .msg{margin-top:40px}
+.honest .msg b{display:block;text-align:center;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--lav-deep);letter-spacing:.1em;margin-bottom:12px}
+
+/* ---------- FINAL ---------- */
+.final{text-align:center;background:linear-gradient(180deg,var(--bg),#efe5f2)}
+.final p{font-family:var(--serif);font-size:20px;line-height:2;letter-spacing:.1em}
+footer{padding:26px 20px 96px;text-align:center;font-family:var(--latin);letter-spacing:.2em;color:var(--sub);font-size:14px;background:#efe5f2}
+
+/* ---------- STICKY ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,249,245,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:none}
+.sticky .btn{padding:14px 16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sticky{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 1. ファーストビュー -->
+  <header class="hero">
+    <p class="brand">Logical Skincare</p>
+    <h1>肌の“ほんとう”を<br>誰も教えてくれなかった</h1>
+    <div class="ph">
+      <img src="img/hero.jpg" alt="武本有加" width="1140" height="852">
+      <span>Logical Skincare</span>
+    </div>
+    <p class="lead">「皮膚は<em>臓器</em>」という真実から生まれた<br>素肌美のロジック</p>
+    <p class="desc">延べ15,000人の肌グセを見抜いてきた元公務員が、美容医療に頼らず「肌年齢−12歳」<sup>※</sup>を実現させた知識のすべてを。</p>
+    <p class="fine">※個人の結果であり、すべての方に同じ結果を保証するものではありません。</p>
+    <div class="cta">
+      <small>＼ まずはあなたの肌タイプを知る ／</small>
+      <a class="btn js-line" href="https://mewh0vrl.autosns.app/addfriend/AhPOHkTXLx/@561nqjlz/cvX9Pw">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.100c0 2.600 1.500 4.900 3.900 6.400-.200.900-.700 2.500-1.300 3.500 2-.300 3.800-1.200 5-2.100.800.100 1.600.200 2.400.200 5.500 0 10-3.600 10-8.100S17.500 3 12 3z"/></svg>
+        LINEで無料肌質チェックを受ける
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. 共感 -->
+  <section class="check">
+    <h2>こんな方は<br>続きを読んでみてください</h2>
+    <ul>
+      <li>洋服を変えてみたのに、なぜか第一印象がパッとしない</li>
+      <li>忙しさを理由に、スキンケアが疎かになっている</li>
+      <li>高い化粧品を試しても、エステに通っても、効果を実感できたことがない</li>
+      <li>SNSや口コミに振り回されず、自分の肌に合った”正解”を知りたい</li>
+      <li>美容のプロとして、自分自身の肌を”正しい知識”で管理したい</li>
+    </ul>
+  </section>
+
+  <!-- 3. ストーリー -->
+  <section class="letter">
+    <h2>あの頃のわたしへ</h2>
+    <div class="body">
+      <p>仕事も私生活もそれなりに。<br>安定した仕事、決まった毎日。でも鏡を見るたびに、なんだか自信が持てなかった。<br>鏡を見ると目につくのは、自分のいいところじゃなく、悪いとこ。</p>
+      <p>「もっと綺麗になりたい。自分に自信を持ちたい。」その一心で、高い化粧品も頑張って買ってみた。でも続かなかった。<br>噂のエステにも通った。でも肌がいい調子なのは数日だった。<br>美顔器も買った。でも1人で使って、ヒリヒリして。キレイになってるのかも分からなかった。<br>美容クリニックにも行った。シミは焼いたけど戻ってきたし、リフトアップも「こんな高いもの、いつまでやり続けるんだろう」って、終わりが見えなくて。</p>
+      <p>本当にどこに向かえばいいのか、何も分からなかった。</p>
+      <p class="sigh">ああ<br>キレイになるって、ほんと難しい…</p>
+      <p>気づけば20代で500万円。それでも、肌は思うように変わらなかった。</p>
+      <p>あの頃のあなたに伝えたい。<br>それは、あなたの努力が足りなかったわけじゃない。ただ、「皮膚は臓器」だという、たった一つの真実と、それをサポートするスキンケアを知らなかっただけ。</p>
+      <p>もし今、あの頃の私と同じように、</p>
+      <ul>
+        <li>何にお金をかけても結果が出ない</li>
+        <li>自己流のケアに限界を感じている</li>
+        <li>「なんとなく」で選ぶスキンケアに疲れてしまった</li>
+      </ul>
+      <p>そんな風に感じているなら。<br><span class="strong">大丈夫です。</span><br>あの頃の私が知りたかった答えを、今のあなたに届けます。<br>だから、ここから先は一人で悩まなくていい。</p>
+      <p>まずは、あなたの肌のことを一緒に知るところから始めましょう。</p>
+    </div>
+  </section>
+
+  <!-- 4. プロフィール -->
+  <section class="profile">
+    <div class="head">
+      <img src="img/profile.jpg" alt="武本有加" width="508" height="766">
+      <div>
+        <span class="en">Profile</span>
+        <strong>武本有加</strong>
+        <p>第一印象を劇的に高める<br>ロジカルスキンケアの専門家</p>
+      </div>
+    </div>
+    <div class="txt">
+      <p>延べ<span class="num">1.5万</span>人の肌グセを見抜いてきた”2ミリの世界”の専門家。<span class="mk">皮膚生理機能という土台</span>から肌の「なぜ」を読み解き、一人ひとりに合わせた再現性のあるスキンケアの正解を届けています。</p>
+      <p>きっかけは、<span class="num">20</span>代の頃。美容に<span class="num">500万</span>円をつぎ込んでも、結果が出なかった経験でした。<br>「なんとなく」で選ぶ怖さを知っているからこそ、今は<span class="mk">知識という盾</span>を届けたいと思っています。</p>
+      <p>その先で辿り着いたのが、美容医療に頼らず実現した<span class="mk">肌年齢<span class="nb"><span class="num">−12歳</span><sup>※</sup></span></span>というロジック。著名人や経営者の肌管理顧問として選ばれ、そして現役のエステティシャンも学びに来られるこの知識を、</p>
+      <p class="last">今、あなたのために。</p>
+      <p class="fine" style="margin:22px 0 0">※個人の結果であり、すべての方に同じ結果を保証するものではありません。</p>
+    </div>
+  </section>
+
+  <!-- 5. 7タイプ -->
+  <section class="types">
+    <div class="hw"><h2>あなたの肌はどのタイプ？</h2></div>
+    <p>肌は、<span class="mk">大きく分けても<span class="num">7</span>つ</span>のタイプに分けられます。</p>
+    <p>あなた自身も気づいていない”肌のクセ”を、まずは知ることから始めましょう。</p>
+    <div class="grid">
+      <div class="card"><img src="img/hakucho.jpg" alt=""><small>バランスの整ったしなやか</small><b>白鳥肌</b></div>
+      <div class="card"><img src="img/harinezumi.jpg" alt=""><small>部位ごとに表情が違う</small><b>ハリネズミ肌</b></div>
+      <div class="card"><img src="img/hinadori.jpg" alt=""><small>わずかな刺激にも<br>傷つきやすい</small><b>ヒナ鳥肌</b></div>
+      <div class="card"><img src="img/zou.jpg" alt=""><small>水分の少ないカサカサ</small><b>ゾウさん肌</b></div>
+      <div class="card"><img src="img/kojika.jpg" alt=""><small>刺激に反応しやすい</small><b>子鹿肌</b></div>
+      <div class="card"><img src="img/unagi.jpg" alt=""><small>脂の乗った</small><b>うなぎ肌</b></div>
+      <div class="card"><img src="img/chameleon.jpg" alt=""><small>乾性と脂性を行き来する</small><b>カメレオン肌</b></div>
+    </div>
+    <p>7つのタイプ、あなたはどれに近いでしょう。<br>判定は、LINE公式アカウントから無料で受けられます。<br>友だち追加後、いくつかの質問に答えるだけで、あなたの肌タイプが分かります。</p>
+    <div class="cta">
+      <a class="btn" href="https://mewh0vrl.autosns.app/addfriend/AhPOHkTXLx/@561nqjlz/cvX9Pw">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ln"/></svg>
+        無料で肌タイプを判定する
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. 登録特典 -->
+  <section class="gift">
+    <span class="en">for you</span>
+    <h2>LINE公式登録プレゼント</h2>
+    <ol>
+      <li><i>01</i><b>無料肌質チェック</b><span>数問の質問から、あなたの肌タイプを７つの中から判定します。</span></li>
+      <li><i>02</i><b>「肌のトリセツ」動画プレゼント</b><span>意外と知らない肌の基礎知識とあなたの肌の特徴の解説動画を特別プレゼント。</span></li>
+      <li><i>03</i><b>個別カウンセリングの権利</b><span>あなただけの肌に向き合う、個別相談の機会をご用意しています。</span></li>
+      <li><i>04</i><b>“2ミリの世界”PREMIUM</b><span>Instagramでは話していない、スキンケアのアレコレをシェアします。</span></li>
+      <li><i>05</i><b>スキンケア50日チャレンジ</b><span>毎日の小さな積み重ねが、目に見える変化に。50日後の自分が楽しみになる、専用アプリをご利用いただけます。</span></li>
+    </ol>
+  </section>
+
+  <!-- 7. 正直な線引き -->
+  <section class="honest">
+    <div class="box">
+      <h3>ただ、正直にお伝えすると</h3>
+      <ul>
+        <li>１回で劇的に変わると思ってる「夢見る夢子」さん</li>
+        <li>継続せずに結果だけ欲しい方</li>
+      </ul>
+      <p>には、この先の内容は合わないかもしれません。</p>
+    </div>
+    <div class="msg">
+      <b>肌は、日々積み重ねて<br>育てていくもの。</b>
+      <p>だからこそ、正しい知識を、正しく育てられる方と歩んでいきたいと思っています。</p>
+    </div>
+  </section>
+
+  <!-- 8. クロージング -->
+  <section class="final">
+    <p>まずは、あなたの肌のことを<br>一緒に知るところから<br>始めましょう。</p>
+    <div class="cta">
+      <small>＼ 5つのプレゼントを受け取る ／</small>
+      <a class="btn" href="https://mewh0vrl.autosns.app/addfriend/AhPOHkTXLx/@561nqjlz/cvX9Pw">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ln"/></svg>
+        LINEで友だち追加する
+      </a>
+      <p class="note">登録は無料です</p>
+    </div>
+  </section>
+
+  <footer>Logical Skincare</footer>
+</div>
+
+<!-- 追従ボタン -->
+<div class="sticky" id="sticky">
+  <a class="btn" href="https://mewh0vrl.autosns.app/addfriend/AhPOHkTXLx/@561nqjlz/cvX9Pw">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ln"/></svg>
+    無料肌質チェックを受ける
+  </a>
+</div>
+
+<script>
+// LINEアイコンを使い回す
+(function(){
+  var p=document.querySelector('.js-line svg path');
+  var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('style','display:none');
+  s.innerHTML='<symbol id="ln" viewBox="0 0 24 24"><path fill="#fff" d="'+p.getAttribute('d')+'"/></symbol>';
+  document.body.insertBefore(s,document.body.firstChild);
+  // ファーストビューのボタンが見えなくなったら追従ボタンを出す
+  var st=document.getElementById('sticky'),hero=document.querySelector('.hero .btn'),fin=document.querySelector('.final .btn');
+  if('IntersectionObserver' in window){
+    var vis={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){vis[e.target===hero?'h':'f']=e.isIntersecting});
+      st.classList.toggle('on',!vis.h&&!vis.f&&window.scrollY>200);
+    });
+    io.observe(hero);io.observe(fin);
+  }else{st.classList.add('on')}
+})();
+</script>
+</body>
+</html>
